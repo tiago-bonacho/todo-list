@@ -6,25 +6,15 @@ const apresentarTarefas = document.getElementById("apresentarTarefas");
 const obterTarefas = localStorage.getItem("grupoTarefas");
 
 let grupoTarefas = [];
-let idInicial = 1;
+
 
 if (obterTarefas !== null) {
 
     grupoTarefas = JSON.parse(obterTarefas);
 
-    grupoTarefas.forEach(function(tarefa) {
-        if (tarefa.id >= idInicial) {
-            idInicial = tarefa.id + 1;
-        }
-    })
-
     mostrarTarefas();
 
-} else {
-
-    grupoTarefas = [];
-
-}
+} 
 
 
 // Inserir tarefas e validação de entradas
@@ -44,7 +34,7 @@ formulario.addEventListener("submit", function(event) {
     }
 
     const tarefa = {
-        id: idInicial++,
+        id: crypto.randomUUID(),
         titulo: entradaTarefa.value.trim(),
         concluida: false
     }
